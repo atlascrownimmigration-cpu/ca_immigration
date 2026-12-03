@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App.jsx'
+import { API_URL } from './config/api'
 
 // Intercept all fetch requests to append ?origin=ca for API requests
 const { fetch: originalFetch } = window;
@@ -16,9 +17,8 @@ window.fetch = async (...args) => {
     urlString = resource.url;
   }
 
-  const apiUrl = import.meta.env.VITE_API_URL || "";
   // Check if it's a call to our API endpoints
-  if (urlString && (urlString.includes(apiUrl) || urlString.includes('/api/'))) {
+  if (urlString && (urlString.includes(API_URL) || urlString.includes('/api/'))) {
     try {
       const urlObj = new URL(urlString, window.location.origin);
       urlObj.searchParams.set('origin', 'ca');

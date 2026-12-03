@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import SEO from '../components/SEO';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
+import { API_URL } from '../config/api';
 
 export default function AdminDashboard() {
   const { user, token, logout } = useAuth();
@@ -51,13 +52,13 @@ export default function AdminDashboard() {
   React.useEffect(() => {
     const fetchUsers = async () => {
       try {
-        let response = await fetch(`${import.meta.env.VITE_API_URL}/api/users`, {
+        let response = await fetch(`${API_URL}/api/users`, {
           headers: {
             'Authorization': `Bearer ${token}`
           }
         });
         if (!response.ok) {
-          response = await fetch(`${import.meta.env.VITE_API_URL}/api/auth/users`, {
+          response = await fetch(`${API_URL}/api/auth/users`, {
             headers: {
               'Authorization': `Bearer ${token}`
             }
@@ -152,7 +153,7 @@ export default function AdminDashboard() {
     delete payload.documentName;
 
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/visas`, {
+      const response = await fetch(`${API_URL}/api/visas`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -204,8 +205,8 @@ export default function AdminDashboard() {
     setAccountMessage(null);
 
     const endpoint = accountData.role === 'employee'
-      ? `${import.meta.env.VITE_API_URL}/api/auth/employe`
-      : `${import.meta.env.VITE_API_URL}/api/auth/user`;
+      ? `${API_URL}/api/auth/employe`
+      : `${API_URL}/api/auth/user`;
 
     try {
       const response = await fetch(endpoint, {

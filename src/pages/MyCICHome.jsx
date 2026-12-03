@@ -4,6 +4,7 @@ import DelayedLink from "../components/DelayedLink";
 import SEO from "../components/SEO";
 import { useAuth } from "../context/AuthContext";
 import { useTranslation } from "../context/LanguageContext";
+import { API_URL } from "../config/api";
 
 export default function MyCICHome() {
   const { user, token } = useAuth();
@@ -33,7 +34,7 @@ export default function MyCICHome() {
       if (!userId || !token) return;
 
       try {
-        const response = await fetch(`${import.meta.env.VITE_API_URL}/api/visas/user/${userId}`, {
+        const response = await fetch(`${API_URL}/api/visas/user/${userId}`, {
           headers: {
             'Authorization': `Bearer ${token}`
           }
